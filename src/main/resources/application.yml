@@ -1,0 +1,93 @@
+server:
+  port: 80
+  shutdown: graceful
+
+spring:
+  application:
+    name: lotty-platform
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+      indent_output: true
+
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:lotty_db}
+    username: ${POSTGRES_USER:lotty_user}
+    password: ${POSTGRES_PASSWORD:lotty_secure_pass}
+    driver-class-name: org.postgresql.Driver
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    disable-swagger-default-url: true
+
+management:
+  server:
+    port: 80
+  endpoints:
+    web:
+      exposure:
+        include: "health, prometheus, info, metrics"
+      base-path: /actuator
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+      group:
+        readiness:
+          include: "db, redis, readinessState"
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-token-ttl: ${ACCESS_TOKEN_TTL:PT15M}
+    refresh-token-ttl: ${REFRESH_TOKEN_TTL:P7D}
+
+  admin:
+    fullName: ${ADMIN_FULL_NAME}
+    email: ${ADMIN_EMAIL}
+    password: ${ADMIN_PASSWORD}
+
+  invite:
+    ttl: ${INVITE_TTL:PT48H}
+    expiryCheckInterval: ${EXPIRY_CHECK_INTERVAL:PT10M}
+
+learning:
+  enforce-on-complete: ${LEARNING_ENFORCE_ON_COMPLETE:true}

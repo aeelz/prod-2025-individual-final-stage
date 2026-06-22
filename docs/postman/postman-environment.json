@@ -1,0 +1,32 @@
+{
+  "id": "halcyon-env-dev",
+  "name": "Halcyon Dev",
+  "values": [
+    {"key": "host",              "value": "http://localhost", "type": "default", "enabled": true},
+    {"key": "ADMIN_EMAIL",       "value": "admin@lotty.iternal", "type": "default", "enabled": true},
+    {"key": "ADMIN_PASSWORD",    "value": "lotty_hard_pass_1",   "type": "default", "enabled": true},
+    {"key": "ALICE_EMAIL",       "value": "alice@lotty.local",   "type": "default", "enabled": true},
+    {"key": "ALICE_PASSWORD",    "value": "alice123",            "type": "default", "enabled": true},
+    {"key": "BOB_EMAIL",         "value": "bob@lotty.local",     "type": "default", "enabled": true},
+    {"key": "BOB_PASSWORD",      "value": "bobpass123",          "type": "default", "enabled": true},
+    {"key": "CHARLIE_EMAIL",     "value": "charlie@lotty.local", "type": "default", "enabled": true},
+    {"key": "CHARLIE_PASSWORD",  "value": "charlie123",          "type": "default", "enabled": true},
+    {"key": "ADMIN_TOKEN",       "value": "", "type": "default", "enabled": true},
+    {"key": "EXPERIMENTER_TOKEN","value": "", "type": "default", "enabled": true},
+    {"key": "APPROVER_TOKEN",    "value": "", "type": "default", "enabled": true},
+    {"key": "VIEWER_TOKEN",      "value": "", "type": "default", "enabled": true},
+    {"key": "ALICE_INVITE_TOKEN","value": "", "type": "default", "enabled": true},
+    {"key": "BOB_INVITE_TOKEN",  "value": "", "type": "default", "enabled": true},
+    {"key": "CHARLIE_INVITE_TOKEN","value":"","type": "default", "enabled": true},
+    {"key": "EXPERIMENTER_ID",   "value": "", "type": "default", "enabled": true},
+    {"key": "APPROVER_ID",       "value": "", "type": "default", "enabled": true},
+    {"key": "MAIN_EXP_ID",       "value": "", "type": "default", "enabled": true},
+    {"key": "DRAFT_EXP_ID",      "value": "", "type": "default", "enabled": true},
+    {"key": "B3_EXP_ID",         "value": "", "type": "default", "enabled": true},
+    {"key": "VARIANT_BLUE_ID",   "value": "", "type": "default", "enabled": true},
+    {"key": "VARIANT_RED_ID",    "value": "", "type": "default", "enabled": true},
+    {"key": "CHANNEL_ID",        "value": "", "type": "default", "enabled": true},
+    {"key": "DEMO_DECISION_ID",  "value": "", "type": "default", "enabled": true}
+  ],
+  "_postman_variable_scope": "environment"
+}
